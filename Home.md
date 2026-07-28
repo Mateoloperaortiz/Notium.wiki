@@ -15,12 +15,14 @@ carga.
 
 ## Integrantes
 
-| Nombre             | Rol en el equipo |
-| ------------------ | ---------------- |
-| [Mateo Lopera Ortiz](https://github.com/Mateoloperaortiz) | Arquitecto       |
-| [Samuel Martinez Arteaga](https://github.com/SamuelMarti22)   | Desarrollador    |
-| [Samuel Llano Madrigal](https://github.com/Llano0)   | Desarrollador    |
+| Nombre                  | Usuario de GitHub                                         | Rol en el equipo | Entrega                                   |
+| ----------------------- | --------------------------------------------------------- | ---------------- | ----------------------------------------- |
+| Mateo Lopera Ortiz      | [`Mateoloperaortiz`](https://github.com/Mateoloperaortiz) | Arquitecto       | Base del proyecto, capa de datos y sesion |
+| Samuel Martinez Arteaga | [`SamuelMarti22`](https://github.com/SamuelMarti22)       | Desarrollador    | CRUD de semestres, materias y notas       |
+| Samuel Llano Madrigal   | [`Llano0`](https://github.com/Llano0)                     | Desarrollador    | Analiticas, administracion y pruebas      |
 
+Cada integrante trabajo en su propia rama y entrego mediante un
+[pull request](https://github.com/Mateoloperaortiz/Notium/pulls?q=is%3Apr) hacia `main`.
 
 ## Paginas del wiki
 
@@ -37,3 +39,4 @@ carga.
 - Repositorio: <https://github.com/Mateoloperaortiz/Notium>
 - Instrucciones de ejecucion: [README del repositorio](https://github.com/Mateoloperaortiz/Notium/blob/main/README.md)
 - Tablero de tareas: [Notium - Seguimiento academico](https://github.com/users/Mateoloperaortiz/projects/9)
+  (tambien visible en la pestana **Projects** del repositorio)

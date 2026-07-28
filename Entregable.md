@@ -52,12 +52,38 @@ El arquitecto revisa cada pull request y puede revertir los cambios que no sigan
 
 ## 4. Reparto de funcionalidades
 
-| Integrante                      | Modulo asignado                                         | Archivos principales                                                                                                                                         |
-| ------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Mateo Lopera Ortiz (arquitecto) | Arquitectura, capa de datos y componentes reutilizables | `src/models`, `src/repositories`, `src/services`, `src/components/base`, `src/router`                                                                        |
-| `<INTEGRANTE 2>`                | Autenticacion y CRUD de semestres                       | `src/views/LoginView.vue`, `src/views/SemesterListView.vue`, `src/views/SemesterFormView.vue`, `src/views/SemesterDetailView.vue`                            |
-| `<INTEGRANTE 3>`                | CRUD de materias y de calificaciones                    | `src/views/SubjectListView.vue`, `src/views/SubjectDetailView.vue`, `src/components/domain/SubjectFormModal.vue`, `src/components/domain/GradeFormModal.vue` |
-| `<INTEGRANTE 4>`                | Analiticas y modulo de administracion                   | `src/views/AnalyticsView.vue`, `src/views/admin/AdminUsersView.vue`, `src/views/admin/AdminReportsView.vue`                                                  |
+La aplicacion se construyo en tres entregas consecutivas. Cada una deja el proyecto compilando y
+ejecutandose, y la siguiente se apoya en la anterior.
+
+| Entrega | Integrante                      | Rama                       | Modulo                                        | Issues      |
+| ------- | ------------------------------- | -------------------------- | --------------------------------------------- | ----------- |
+| 1       | Mateo Lopera Ortiz (arquitecto) | `feat/base-y-arquitectura` | Configuracion, capa de datos, sesion y layout | #1 #2 #3 #9 |
+| 2       | Samuel Martinez Arteaga         | `feat/crud-academico`      | CRUD academico y librerias visuales           | #4 #5 #6    |
+| 3       | Samuel Llano Madrigal           | `feat/analiticas-y-admin`  | Analiticas, administracion y pruebas          | #7 #8       |
+
+**Entrega 1 — Mateo Lopera Ortiz.** Los cimientos: configuracion de Vite, Tailwind y las variables
+de entorno, la guia de estilo automatizada, los cuatro modelos del diagrama, el `BaseRepository`
+sobre LocalStorage, la semilla de datos ficticios, los calculos academicos con sus pruebas Vitest,
+la autenticacion con hash SHA-256, las guardas de ruta por rol y el layout con las paginas de
+inicio, acceso y no encontrado.
+
+Archivos principales: `src/models`, `src/repositories`, `src/services`, `src/stores`,
+`src/router`, `src/components/layout`, `src/views/HomeView.vue`, `src/views/LoginView.vue`.
+
+**Entrega 2 — Samuel Martinez Arteaga.** El nucleo academico y las dos librerias visuales:
+registro de Chart.js y DataTables, los componentes reutilizables de tabla, grafico, selector y
+filtro, y las cinco vistas de semestres y materias con sus modales de materia y de nota.
+
+Archivos principales: `src/plugins`, `src/components/base/BaseDataTable.vue`,
+`src/components/base/ChartCard.vue`, `src/components/domain`, `src/views/Semester*.vue`,
+`src/views/Subject*.vue`.
+
+**Entrega 3 — Samuel Llano Madrigal.** La capa de analisis y supervision: el panel general, las
+analiticas comparativas, las dos paginas exclusivas de administrador con el CRUD de usuarios, y las
+pruebas end to end con Playwright.
+
+Archivos principales: `src/views/DashboardView.vue`, `src/views/AnalyticsView.vue`,
+`src/views/admin`, `src/composables/usePlatformOverview.ts`, `scripts/smoke-test.mjs`.
 
 Reglas del reparto:
 

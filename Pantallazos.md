@@ -6,7 +6,8 @@ aplicacion genera en la primera carga (cuenta `mateo@notium.dev` para las vistas
 
 Las imagenes se generan y actualizan de forma automatica con `npm run screenshots`, que recorre la
 aplicacion con Playwright, verifica que no haya errores de consola y guarda los archivos en
-`docs/wiki/images/`.
+`docs/wiki/images/`. El script `./scripts/publish-wiki.sh` copia esa carpeta al wiki, asi que los
+enlaces relativos funcionan tanto aqui como en el repositorio.
 
 ## 1. Panel general del estudiante
 
@@ -15,7 +16,7 @@ los creditos registrados y las materias en riesgo, y combina dos graficos de Cha
 del promedio ponderado por semestre y la distribucion de las materias segun su estado. Abajo se
 listan las materias que necesitan atencion con la nota que hace falta en el porcentaje pendiente.
 
-![Panel general del estudiante](https://raw.githubusercontent.com/Mateoloperaortiz/Notium/main/docs/wiki/images/dashboard.png)
+![Panel general del estudiante](images/dashboard.png)
 
 ## 2. Detalle de materia y CRUD de notas
 
@@ -24,7 +25,7 @@ pendiente y cuanto necesita para aprobar. La tabla de evaluaciones (DataTables) 
 editar y eliminar notas, y el grafico de dona muestra como se reparte el 100 % de la materia entre
 las evaluaciones registradas y lo que aun falta por evaluar.
 
-![Detalle de materia con el CRUD de notas](https://raw.githubusercontent.com/Mateoloperaortiz/Notium/main/docs/wiki/images/subject-detail.png)
+![Detalle de materia con el CRUD de notas](images/subject-detail.png)
 
 ## 3. Reportes de la plataforma (solo administrador)
 
@@ -32,42 +33,42 @@ Vista exclusiva del rol administrador. Cruza la informacion de todas las cuentas
 plataforma, selectores por rol y por rendimiento, dos graficos comparativos (promedio acumulado por
 usuario y contenido registrado) y una tabla de detalle por usuario.
 
-![Reportes de la plataforma](https://raw.githubusercontent.com/Mateoloperaortiz/Notium/main/docs/wiki/images/admin-reports.png)
+![Reportes de la plataforma](images/admin-reports.png)
 
 ## Otras vistas
 
 <details>
 <summary>Home publica</summary>
 
-![Home publica](https://raw.githubusercontent.com/Mateoloperaortiz/Notium/main/docs/wiki/images/home.png)
+![Home publica](images/home.png)
 
 </details>
 
 <details>
 <summary>Listado de semestres (selectores + tabla + grafico)</summary>
 
-![Listado de semestres](https://raw.githubusercontent.com/Mateoloperaortiz/Notium/main/docs/wiki/images/semesters.png)
+![Listado de semestres](images/semesters.png)
 
 </details>
 
 <details>
 <summary>Listado de materias</summary>
 
-![Listado de materias](https://raw.githubusercontent.com/Mateoloperaortiz/Notium/main/docs/wiki/images/subjects.png)
+![Listado de materias](images/subjects.png)
 
 </details>
 
 <details>
 <summary>Analiticas comparativas</summary>
 
-![Analiticas](https://raw.githubusercontent.com/Mateoloperaortiz/Notium/main/docs/wiki/images/analytics.png)
+![Analiticas](images/analytics.png)
 
 </details>
 
 <details>
 <summary>Gestion de usuarios (solo administrador)</summary>
 
-![Gestion de usuarios](https://raw.githubusercontent.com/Mateoloperaortiz/Notium/main/docs/wiki/images/admin-users.png)
+![Gestion de usuarios](images/admin-users.png)
 
 </details>
 
