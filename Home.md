@@ -17,9 +17,9 @@ carga.
 
 | Nombre             | Rol en el equipo |
 | ------------------ | ---------------- |
-| Mateo Lopera Ortiz | Arquitecto       |
-| `Samuel Martinez`   | Desarrollador    |
-| `Samuel Llano`   | Desarrollador    |
+| [Mateo Lopera Ortiz](https://github.com/Mateoloperaortiz) | Arquitecto       |
+| [Samuel Martinez Arteaga](https://github.com/SamuelMarti22)   | Desarrollador    |
+| [Samuel Llano Madrigal](https://github.com/Llano0)   | Desarrollador    |
 
 
 ## Paginas del wiki
