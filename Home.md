@@ -18,11 +18,9 @@ carga.
 | Nombre             | Rol en el equipo |
 | ------------------ | ---------------- |
 | Mateo Lopera Ortiz | Arquitecto       |
-| `<INTEGRANTE 2>`   | Desarrollador    |
-| `<INTEGRANTE 3>`   | Desarrollador    |
-| `<INTEGRANTE 4>`   | Desarrollador    |
+| `Samuel Martinez`   | Desarrollador    |
+| `Samuel Llano`   | Desarrollador    |
 
-> El arquitecto debe reemplazar los marcadores por los nombres reales antes de la entrega.
 
 ## Paginas del wiki
 
@@ -39,4 +37,3 @@ carga.
 - Repositorio: <https://github.com/Mateoloperaortiz/Notium>
 - Instrucciones de ejecucion: [README del repositorio](https://github.com/Mateoloperaortiz/Notium/blob/main/README.md)
 - Tablero de tareas: [Notium - Seguimiento academico](https://github.com/users/Mateoloperaortiz/projects/9)
-  (tambien visible en la pestana **Projects** del repositorio)
