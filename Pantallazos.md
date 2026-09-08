@@ -70,7 +70,7 @@ usuario y contenido registrado) y una tabla de detalle por usuario.
 </details>
 
 <details>
-<summary>Gestion de usuarios (solo administrador)<
+<summary>Gestion de usuarios (solo administrador)>
 
 <img width="1036" height="580" alt="image" src="https://github.com/user-attachments/assets/2e44544c-4ac8-43f9-b65b-7712fae49697" />
 
