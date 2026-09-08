@@ -1,8 +1,8 @@
 # Entregable
 
 Esta pagina documenta los puntos 1 a 4 de las instrucciones para el arquitecto.
-
-###Logo equipo 
+ 
+### Logo equipo 
 
 <img width="523" height="286" alt="image" src="https://github.com/user-attachments/assets/d0975dc8-db2b-4fe7-abd9-916d86c8aa33" />
 
@@ -14,11 +14,11 @@ El alcance inicial incluye la gestión de usuarios, semestres, materias y califi
 
 El beneficio principal es centralizar la información académica en una herramienta visual y sencilla, permitiendo identificar dificultades, revisar el rendimiento y tomar mejores decisiones durante el semestre. 
 
-###Diagrama de clases
+### Diagrama de clases
 
 <img width="1384" height="544" alt="image" src="https://github.com/user-attachments/assets/6b380edd-5b03-4405-8240-e1a4a8d7ce3d" />
 
-###Diagrama de arquitectura
+### Diagrama de arquitectura
 
 ## 1. Repositorio publico en GitHub
 
