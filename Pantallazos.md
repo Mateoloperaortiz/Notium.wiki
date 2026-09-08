@@ -26,7 +26,8 @@ pendiente y cuanto necesita para aprobar. La tabla de evaluaciones (DataTables) 
 editar y eliminar notas, y el grafico de dona muestra como se reparte el 100 % de la materia entre
 las evaluaciones registradas y lo que aun falta por evaluar.
 
-![Detalle de materia con el CRUD de notas](images/subject-detail.png)
+<img width="977" height="672" alt="image" src="https://github.com/user-attachments/assets/2943a150-c6d4-4f38-83ba-60601e7e3be6" />
+
 
 ## 3. Reportes de la plataforma (solo administrador)
 
@@ -34,7 +35,7 @@ Vista exclusiva del rol administrador. Cruza la informacion de todas las cuentas
 plataforma, selectores por rol y por rendimiento, dos graficos comparativos (promedio acumulado por
 usuario y contenido registrado) y una tabla de detalle por usuario.
 
-![Reportes de la plataforma](images/admin-reports.png)
+<img width="970" height="848" alt="image" src="https://github.com/user-attachments/assets/14300a79-dffe-4764-8a85-f0994c2b1d8d" />
 
 ## Otras vistas
 
