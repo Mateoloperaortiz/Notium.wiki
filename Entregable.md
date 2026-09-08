@@ -6,7 +6,7 @@ Esta pagina documenta los puntos 1 a 4 de las instrucciones para el arquitecto.
 
 <img width="523" height="286" alt="image" src="https://github.com/user-attachments/assets/d0975dc8-db2b-4fe7-abd9-916d86c8aa33" />
 
-###Modelo verbal definitivo
+### Modelo verbal definitivo
 
 El proyecto consiste en desarrollar un dashboard web para que los estudiantes puedan visualizar y hacer seguimiento a su proceso académico llamado Notium. Permitirá registrar semestres, materias, notas, porcentajes y calcular promedios. 
 
