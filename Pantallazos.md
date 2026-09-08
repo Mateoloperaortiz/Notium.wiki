@@ -16,7 +16,8 @@ los creditos registrados y las materias en riesgo, y combina dos graficos de Cha
 del promedio ponderado por semestre y la distribucion de las materias segun su estado. Abajo se
 listan las materias que necesitan atencion con la nota que hace falta en el porcentaje pendiente.
 
-![Panel general del estudiante](images/dashboard.png)
+<img width="1177" height="792" alt="image" src="https://github.com/user-attachments/assets/a30236a0-1d22-4199-9547-186551ddd274" />
+
 
 ## 2. Detalle de materia y CRUD de notas
 
