@@ -42,35 +42,38 @@ usuario y contenido registrado) y una tabla de detalle por usuario.
 <details>
 <summary>Home publica</summary>
 
-![Home publica](images/home.png)
+<img width="918" height="619" alt="image" src="https://github.com/user-attachments/assets/ae610c87-9762-4123-8b8d-7f51583bd1c9" />
+
 
 </details>
 
 <details>
 <summary>Listado de semestres (selectores + tabla + grafico)</summary>
 
-![Listado de semestres](images/semesters.png)
+<img width="946" height="479" alt="image" src="https://github.com/user-attachments/assets/bd5e112a-8809-407d-8650-e0a788c9f332" />
 
 </details>
 
 <details>
 <summary>Listado de materias</summary>
 
-![Listado de materias](images/subjects.png)
+<img width="984" height="743" alt="image" src="https://github.com/user-attachments/assets/038a8024-10f9-4694-a75a-9f48237ead0b" />
+
 
 </details>
 
 <details>
 <summary>Analiticas comparativas</summary>
 
-![Analiticas](images/analytics.png)
+<img width="924" height="727" alt="image" src="https://github.com/user-attachments/assets/60c13313-442e-441e-a462-b8064a70e2b6" />
 
 </details>
 
 <details>
-<summary>Gestion de usuarios (solo administrador)</summary>
+<summary>Gestion de usuarios (solo administrador)<
 
-![Gestion de usuarios](images/admin-users.png)
+<img width="1036" height="580" alt="image" src="https://github.com/user-attachments/assets/2e44544c-4ac8-43f9-b65b-7712fae49697" />
+
 
 </details>
 
