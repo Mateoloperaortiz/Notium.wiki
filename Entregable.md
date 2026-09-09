@@ -20,6 +20,9 @@ El beneficio principal es centralizar la información académica en una herramie
 
 ### Diagrama de arquitectura
 
+<img width="1280" height="1095" alt="WhatsApp Image 2026-09-09 at 2 35 53 PM" src="https://github.com/user-attachments/assets/f10a2861-3571-4526-be8e-ac97adcdcd95" />
+
+
 ## 1. Repositorio publico en GitHub
 
 - URL: <https://github.com/Mateoloperaortiz/Notium>
