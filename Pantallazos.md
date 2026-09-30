@@ -1,82 +1,113 @@
 # Pantallazos
 
-Capturas de las tres secciones mas importantes de Notium, tomadas con los datos ficticios que la
-aplicacion genera en la primera carga (cuenta `mateo@notium.dev` para las vistas de estudiante y
-`admin@notium.dev` para las de administrador).
+En esta página presentamos las capturas de las 13 páginas de Notium. Las tomamos sobre el build de
+producción servido por HTTP, igual que en la máquina virtual de GCP, con los datos ficticios que la
+aplicación siembra en la primera carga. Para las vistas de estudiante usamos la cuenta
+`mateo@example.com` y para las de administrador, `admin@example.com`.
 
-Las imagenes se generan y actualizan de forma automatica con `npm run screenshots`, que recorre la
-aplicacion con Playwright, verifica que no haya errores de consola y guarda los archivos en
-`docs/wiki/images/`. El script `./scripts/publish-wiki.sh` copia esa carpeta al wiki, asi que los
-enlaces relativos funcionan tanto aqui como en el repositorio.
+En todas las páginas con sesión iniciada, la cabecera muestra el usuario en sesión y el botón
+**Cerrar sesión**. El menú del administrador incluye además las opciones **Usuarios** y
+**Reportes**.
 
-## 1. Panel general del estudiante
+## Páginas públicas
 
-Es la pantalla de entrada despues de iniciar sesion. Resume el promedio acumulado de la carrera,
-los creditos registrados y las materias en riesgo, y combina dos graficos de Chart.js: la evolucion
-del promedio ponderado por semestre y la distribucion de las materias segun su estado. Abajo se
-listan las materias que necesitan atencion con la nota que hace falta en el porcentaje pendiente.
+### Inicio (`/`)
 
-<img width="1177" height="792" alt="image" src="https://github.com/user-attachments/assets/a30236a0-1d22-4199-9547-186551ddd274" />
+Página de presentación de Notium, con el acceso directo a los semestres del estudiante.
 
+![Página de inicio](images/home.png)
 
-## 2. Detalle de materia y CRUD de notas
+### Iniciar sesión (`/login`)
 
-Concentra el trabajo diario del estudiante: muestra la nota acumulada, la proyectada, el porcentaje
-pendiente y cuanto necesita para aprobar. La tabla de evaluaciones (DataTables) permite crear,
-editar y eliminar notas, y el grafico de dona muestra como se reparte el 100 % de la materia entre
-las evaluaciones registradas y lo que aun falta por evaluar.
+Formulario de acceso con correo y contraseña. Si el usuario intenta entrar a una ruta protegida sin
+sesión, el guard lo redirige a esta página y, después de iniciar sesión, lo devuelve a la ruta que
+había pedido.
 
-<img width="977" height="672" alt="image" src="https://github.com/user-attachments/assets/2943a150-c6d4-4f38-83ba-60601e7e3be6" />
+![Página de inicio de sesión](images/login.png)
 
+### Página no encontrada
 
-## 3. Reportes de la plataforma (solo administrador)
+Se muestra para cualquier ruta que no existe en la aplicación.
 
-Vista exclusiva del rol administrador. Cruza la informacion de todas las cuentas: totales de la
-plataforma, selectores por rol y por rendimiento, dos graficos comparativos (promedio acumulado por
-usuario y contenido registrado) y una tabla de detalle por usuario.
+![Página no encontrada](images/not-found.png)
 
-<img width="970" height="848" alt="image" src="https://github.com/user-attachments/assets/14300a79-dffe-4764-8a85-f0994c2b1d8d" />
+## Páginas del estudiante
 
-## Otras vistas
+### Mi dashboard (`/dashboard`)
 
-<details>
-<summary>Home publica</summary>
+Es la pantalla de entrada después de iniciar sesión. Resume los semestres registrados y reúne las
+cinco gráficas de Chart.js: promedio por semestre, promedio por materia, créditos por semestre,
+notas por tipo de evaluación y porcentaje evaluado de cada materia.
 
-<img width="918" height="619" alt="image" src="https://github.com/user-attachments/assets/ae610c87-9762-4123-8b8d-7f51583bd1c9" />
+![Dashboard del estudiante](images/dashboard.png)
 
+### Semestres (`/semesters`)
 
-</details>
+CRUD de semestres. Cada semestre se muestra en una tarjeta con su año y periodo, y desde ella se
+puede editar, eliminar o ver el detalle. El botón **Nuevo semestre** abre el formulario de
+creación.
 
-<details>
-<summary>Listado de semestres (selectores + tabla + grafico)</summary>
+![Listado de semestres](images/semester-index.png)
 
-<img width="946" height="479" alt="image" src="https://github.com/user-attachments/assets/bd5e112a-8809-407d-8650-e0a788c9f332" />
+### Detalle de semestre (`/semesters/:id`)
 
-</details>
+Muestra el semestre con el número de materias y la lista de sus materias, cada una con su profesor,
+créditos y número de notas.
 
-<details>
-<summary>Listado de materias</summary>
+![Detalle de semestre](images/semester-show.png)
 
-<img width="984" height="743" alt="image" src="https://github.com/user-attachments/assets/038a8024-10f9-4694-a75a-9f48237ead0b" />
+### Materias (`/subjects`)
 
+CRUD de materias, con un selector para filtrar por semestre. Cada tarjeta muestra el código, el
+nombre, el profesor, los créditos y el número de notas de la materia.
 
-</details>
+![Listado de materias](images/subject-index.png)
 
-<details>
-<summary>Analiticas comparativas</summary>
+### Detalle de materia (`/semesters/:semesterId/subjects/:subjectId`)
 
-<img width="924" height="727" alt="image" src="https://github.com/user-attachments/assets/60c13313-442e-441e-a462-b8064a70e2b6" />
+Muestra la materia con sus créditos y profesor, y las notas registradas con su tipo, valor,
+porcentaje y fecha.
 
-</details>
+![Detalle de materia](images/subject-show.png)
 
-<details>
-<summary>Gestion de usuarios (solo administrador)</summary>
+### Notas (`/grades`)
 
-<img width="1036" height="580" alt="image" src="https://github.com/user-attachments/assets/2e44544c-4ac8-43f9-b65b-7712fae49697" />
+CRUD de notas en una tabla de DataTables con búsqueda, orden y paginación, y un selector para
+filtrar por materia. Desde cada fila se puede editar o eliminar la nota.
 
+![Listado de notas](images/grade-index.png)
 
-</details>
+### Detalle de nota (`/subjects/:subjectId/grades/:gradeId`)
+
+Muestra la nota con su tipo, materia, valor, porcentaje y fecha.
+
+![Detalle de nota](images/grade-show.png)
+
+### Analíticas (`/analytics`)
+
+Página con selectores, tabla y gráficas. Los selectores filtran por semestre y por tipo de
+evaluación; las dos gráficas muestran la evolución de las notas y el promedio por tipo de
+evaluación, y la tabla compara los semestres por número de materias, evaluaciones y nota promedio.
+
+![Analíticas académicas](images/analytics.png)
+
+## Páginas del administrador
+
+### Usuarios de la plataforma (`/admin/users`)
+
+Página exclusiva del administrador con el CRUD de usuarios en una tabla de DataTables. El correo de
+cada usuario debe ser único.
+
+![Usuarios de la plataforma](images/admin-users.png)
+
+### Reportes de la plataforma (`/admin/reports`)
+
+Página exclusiva del administrador con selectores, tabla y gráficas. Los selectores filtran por año
+y periodo; las gráficas muestran los semestres por estado y los usuarios por rol, y la tabla
+resume, para cada usuario, sus semestres, materias y nota promedio.
+
+![Reportes de la plataforma](images/admin-reports.png)
 
 ---
 
-[Volver a la pagina principal](Home)
+[Volver a la página principal](Home)

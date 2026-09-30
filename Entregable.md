@@ -1,18 +1,20 @@
 # Entregable
 
-Esta pagina documenta los puntos 1 a 4 de las instrucciones para el arquitecto.
- 
-### Logo equipo 
+En esta página documentamos los puntos 1 a 4 de las instrucciones para el arquitecto, los ajustes
+que hicimos a partir de la retroalimentación de la Entrega 1 y la forma en que el proyecto cumple
+los requisitos globales.
+
+### Logo equipo
 
 <img width="523" height="286" alt="image" src="https://github.com/user-attachments/assets/d0975dc8-db2b-4fe7-abd9-916d86c8aa33" />
 
 ### Modelo verbal definitivo
 
-El proyecto consiste en desarrollar un dashboard web para que los estudiantes puedan visualizar y hacer seguimiento a su proceso académico llamado Notium. Permitirá registrar semestres, materias, notas, porcentajes y calcular promedios. 
+El proyecto consiste en desarrollar un dashboard web para que los estudiantes puedan visualizar y hacer seguimiento a su proceso académico llamado Notium. Permitirá registrar semestres, materias, notas, porcentajes y calcular promedios.
 
-El alcance inicial incluye la gestión de usuarios, semestres, materias y calificaciones. El actor principal será el estudiante, mientras que un administrador podrá gestionar la plataforma. Más adelante podrían incluirse profesores. 
+El alcance inicial incluye la gestión de usuarios, semestres, materias y calificaciones. El actor principal será el estudiante, mientras que un administrador podrá gestionar la plataforma. Más adelante podrían incluirse profesores.
 
-El beneficio principal es centralizar la información académica en una herramienta visual y sencilla, permitiendo identificar dificultades, revisar el rendimiento y tomar mejores decisiones durante el semestre. 
+El beneficio principal es centralizar la información académica en una herramienta visual y sencilla, permitiendo identificar dificultades, revisar el rendimiento y tomar mejores decisiones durante el semestre.
 
 ### Diagrama de clases
 
@@ -20,44 +22,77 @@ El beneficio principal es centralizar la información académica en una herramie
 
 ### Diagrama de arquitectura
 
-<img width="1280" height="1095" alt="WhatsApp Image 2026-09-09 at 2 35 53 PM" src="https://github.com/user-attachments/assets/f10a2861-3571-4526-be8e-ac97adcdcd95" />
+Redibujamos el diagrama en draw.io a partir de las carpetas y archivos que existen hoy en el
+código, siguiendo la estructura de la plantilla vista en clase. Cada caja de archivo corresponde a
+un archivo real del repositorio.
 
+![Diagrama de arquitectura de Notium](images/arquitectura.png)
 
-## 1. Repositorio publico en GitHub
+El diagrama se lee de la siguiente manera:
+
+1. **Cliente y servidor.** El navegador del estudiante, en el celular o en el computador, hace la
+   petición HTTP (_Request_) y recibe la aplicación (_Response_). La navegación entre páginas la
+   resuelve `src/router/`: `index.ts` declara las rutas y `accessControl.ts` define los guards que
+   verifican la sesión y el rol.
+2. **Vistas y componentes.** Cada ruta carga una vista de `src/views/` (VM / V). Las vistas usan
+   los componentes reutilizables de `src/components/` (V) y se comunican con ellos mediante props y
+   emits.
+3. **Modelo.** Las vistas y los componentes solo hablan con `src/services/` (M). Además usan los
+   contratos de `src/dtos/` y `src/interfaces/` (M), y las utilidades de `src/utils/` para cálculos
+   y formatos.
+4. **Estado.** Los servicios son la única capa que lee y escribe los stores de `src/stores/`.
+5. **Arranque y persistencia.** En `src/`, `main.ts` monta `App.vue`, instala Pinia y el router, y
+   registra Chart.js y DataTables. `PiniaConfig.ts` carga los datos de `src/seeders/` en los stores la primera vez y
+   guarda el estado en el `localStorage` del navegador, con la clave `piniaStateV2`.
+
+## 1. Repositorio público en GitHub
 
 - URL: <https://github.com/Mateoloperaortiz/Notium>
-- Visibilidad: publico
+- Visibilidad: público
 - Rama principal: `main`
-- Licencia y documentacion base: `README.md` en la raiz del repositorio
+- Documentación base: `README.md` (ejecución y despliegue) y `AGENTS.md` (reglas del proyecto) en
+  la raíz del repositorio
 
-## 2. Creacion del proyecto Vue 3 y primer push
+## 2. Creación del proyecto Vue 3 y primer push
 
-El repositorio se clono localmente y sobre el se creo el proyecto con la plantilla oficial de
-Vue 3 con TypeScript:
+El repositorio se clonó localmente y sobre él se creó el proyecto con `create-vue`, la herramienta
+oficial de Vue 3, seleccionando TypeScript, Vue Router, Pinia, ESLint y Prettier:
 
 ```bash
 git clone https://github.com/Mateoloperaortiz/Notium.git
 cd Notium
-npm create vite@latest . -- --template vue-ts
+npm create vue@latest .
 npm install
 git add .
-git commit -m "chore: scaffold del proyecto Vue 3 con TypeScript"
+git commit -m "chore: crear el proyecto Vue 3 con TypeScript"
 git push -u origin main
 ```
 
-Sobre esa base se agregaron las dependencias del proyecto:
+Sobre esa base agregamos las librerías visuales y las pruebas:
 
-| Dependencia           | Para que se usa                                         |
-| --------------------- | ------------------------------------------------------- |
-| `vue-router`          | Enrutamiento y guardas de acceso por rol                |
-| `pinia`               | Estado global (sesion y colecciones de dominio)         |
-| `chart.js`            | Graficos de linea, barras y dona (libreria obligatoria) |
-| `datatables.net-vue3` | Tablas con busqueda, orden y paginacion                 |
-| `tailwindcss`         | Sistema de estilos                                      |
-| `eslint` + `prettier` | Guia de estilo automatizada                             |
-| `vitest`              | Pruebas de los calculos academicos                      |
+```bash
+npm install chart.js vue-chartjs datatables.net-vue3 datatables.net-dt
+npm install -D vitest
+```
 
-## 3. Repositorio compartido con los companeros
+Dependencias actuales del proyecto (`package.json`):
+
+| Dependencia                                 | Para qué se usa                                                 |
+| ------------------------------------------- | --------------------------------------------------------------- |
+| `vue`                                       | Framework de la interfaz (Composition API con `<script setup>`) |
+| `vue-router`                                | Rutas de la SPA y guards de acceso por sesión y rol             |
+| `pinia`                                     | Estado global con Setup Stores, persistido en `localStorage`    |
+| `chart.js` + `vue-chartjs`                  | Gráficas de barras, líneas y dona (librería obligatoria)        |
+| `datatables.net-vue3` + `datatables.net-dt` | Tablas con búsqueda, orden y paginación                         |
+| `typescript` + `vue-tsc`                    | Tipado estático y verificación de tipos de los `.ts` y `.vue`   |
+| `vite`                                      | Servidor de desarrollo y compilación de producción              |
+| `eslint` + `prettier`                       | Guía de estilo automatizada                                     |
+| `vitest`                                    | Pruebas unitarias de `SemesterService`                          |
+
+La aplicación no usa Tailwind: los estilos son CSS propio, con variables globales en
+`src/assets/main.css` y estilos de cada componente en `<style scoped>`.
+
+## 3. Repositorio compartido con los compañeros
 
 Los integrantes se agregan como colaboradores desde
 `Settings > Collaborators and teams > Add people`, o con la CLI de GitHub:
@@ -66,91 +101,108 @@ Los integrantes se agregan como colaboradores desde
 gh api -X PUT repos/Mateoloperaortiz/Notium/collaborators/<usuario> -f permission=push
 ```
 
-Cada integrante trabaja en su propia rama (`feat/<modulo>`) y abre un pull request hacia `main`.
-El arquitecto revisa cada pull request y puede revertir los cambios que no sigan la
-[guia de estilo](Guia-de-estilo-de-programacion) ni las
-[reglas de programacion](Reglas-de-programacion).
+Cada integrante trabaja en su propia rama (`feat/<modulo>`, `fix/<tema>`, `refactor/<tema>` o `docs/<tema>`) y
+abre un pull request hacia `main`. El arquitecto revisa cada pull request y puede revertir los
+cambios que no sigan la [guía de estilo](Guia-de-estilo-de-programacion) ni las
+[reglas de programación](Reglas-de-programacion). El workflow de GitHub Actions ejecuta las pruebas
+y `npm run check` en cada pull request, así que un cambio que rompa el estilo o la compilación no
+se puede integrar sin que el equipo lo note.
 
 ## 4. Reparto de funcionalidades
 
-La aplicacion se construyo en tres entregas consecutivas. Cada una deja el proyecto compilando y
-ejecutandose, y la siguiente se apoya en la anterior.
+| Integrante                      | Módulo                                                      | Pull requests |
+| ------------------------------- | ----------------------------------------------------------- | ------------- |
+| Mateo Lopera Ortiz (arquitecto) | Base del proyecto, convenciones, despliegue y ajustes de E1 | #11, #17      |
+| Samuel Martínez Arteaga         | Capa de datos, sesión, CRUD académico, gráficas y CI/CD     | #13, #14, #15 |
+| Samuel Llano Madrigal           | Analíticas, administración de usuarios y reportes           | #16           |
 
-| Entrega | Integrante                      | Rama                       | Modulo                                        | Issues      |
-| ------- | ------------------------------- | -------------------------- | --------------------------------------------- | ----------- |
-| 1       | Mateo Lopera Ortiz (arquitecto) | `feat/base-y-arquitectura` | Configuracion, capa de datos, sesion y layout | #1 #2 #3 #9 |
-| 2       | Samuel Martinez Arteaga         | `feat/crud-academico`      | CRUD academico y librerias visuales           | #4 #5 #6    |
-| 3       | Samuel Llano Madrigal           | `feat/analiticas-y-admin`  | Analiticas, administracion y pruebas          | #7 #8       |
+**Mateo Lopera Ortiz.** Creó la base del proyecto y sus convenciones: configuración de Vite,
+TypeScript, ESLint, Prettier y EditorConfig, el layout de la aplicación y el documento de reglas.
+También preparó el despliegue (Dockerfile multietapa y publicación en GitHub Pages) y aplicó los
+ajustes de la retroalimentación de la Entrega 1.
 
-**Entrega 1 — Mateo Lopera Ortiz.** Los cimientos: configuracion de Vite, Tailwind y las variables
-de entorno, la guia de estilo automatizada, los cuatro modelos del diagrama, el `BaseRepository`
-sobre LocalStorage, la semilla de datos ficticios, los calculos academicos con sus pruebas Vitest,
-la autenticacion con hash SHA-256, las guardas de ruta por rol y el layout con las paginas de
-inicio, acceso y no encontrado.
+Archivos principales: `eslint.config.ts`, `.prettierrc.json`, `.editorconfig`, `vite.config.ts`,
+`src/App.vue`, `src/main.ts`, `src/assets/main.css`, `src/router/index.ts`,
+`src/utils/DateFormatUtil.ts`, `src/utils/IdUtil.ts`, `Dockerfile` y `AGENTS.md`.
 
-Archivos principales: `src/models`, `src/repositories`, `src/services`, `src/stores`,
-`src/router`, `src/components/layout`, `src/views/HomeView.vue`, `src/views/LoginView.vue`.
+**Samuel Martínez Arteaga.** Construyó la capa de datos y el núcleo académico: interfaces, DTOs,
+seeders, stores y `PiniaConfig`; el inicio de sesión con sus guards; los CRUD de semestres, materias
+y notas con sus formularios y tarjetas; las cinco gráficas del panel del estudiante; la tabla de
+notas con DataTables; la configuración inicial de Docker con nginx y el pipeline de CI/CD con
+Vitest.
 
-**Entrega 2 — Samuel Martinez Arteaga.** El nucleo academico y las dos librerias visuales:
-registro de Chart.js y DataTables, los componentes reutilizables de tabla, grafico, selector y
-filtro, y las cinco vistas de semestres y materias con sus modales de materia y de nota.
+Archivos principales: `src/interfaces/`, `src/dtos/`, `src/seeders/`, `src/stores/`,
+`src/PiniaConfig.ts`, `src/services/`, `src/router/accessControl.ts`, `src/views/LoginView.vue`,
+`src/views/DashboardView.vue`, `src/views/semester/`, `src/views/subject/`, `src/views/grade/`,
+`src/components/semester/`, `src/components/subject/`, `src/components/grade/`,
+`src/components/graphs/`, `nginx.conf` y `.github/workflows/cicd.yml`.
 
-Archivos principales: `src/plugins`, `src/components/base/BaseDataTable.vue`,
-`src/components/base/ChartCard.vue`, `src/components/domain`, `src/views/Semester*.vue`,
-`src/views/Subject*.vue`.
+**Samuel Llano Madrigal.** Construyó la capa de análisis y supervisión: la página de analíticas
+comparativas, las dos páginas exclusivas del administrador (usuarios y reportes), el formulario de
+usuario, el panel reutilizable de gráficas y la restricción de rutas por rol.
 
-**Entrega 3 — Samuel Llano Madrigal.** La capa de analisis y supervision: el panel general, las
-analiticas comparativas, las dos paginas exclusivas de administrador con el CRUD de usuarios, y las
-pruebas end to end con Playwright.
-
-Archivos principales: `src/views/DashboardView.vue`, `src/views/AnalyticsView.vue`,
-`src/views/admin`, `src/composables/usePlatformOverview.ts`, `scripts/smoke-test.mjs`.
+Archivos principales: `src/views/AnalyticsView.vue`, `src/views/admin/AdminUsersView.vue`,
+`src/views/admin/AdminReportsView.vue`, `src/components/admin/UserForm.vue`,
+`src/components/common/ChartPanel.vue`, `src/utils/AnalyticsUtil.ts`,
+`src/utils/PlatformReportUtil.ts`, `src/utils/TableRenderUtil.ts`, `src/dtos/AnalyticsDTOs.ts` y
+`src/dtos/PlatformReportDTOs.ts`.
 
 Reglas del reparto:
 
-1. Nadie modifica archivos de un modulo ajeno sin avisar en el pull request.
-2. Los cambios en `src/components/base` y en `src/services` los aprueba el arquitecto.
+1. Nadie modifica archivos de un módulo ajeno sin avisar en el pull request.
+2. Los cambios en `src/services/`, `src/stores/` y en la configuración de las herramientas los
+   aprueba el arquitecto.
 3. Cada tarea del tablero de **Projects** se mueve a `In progress` antes de empezar y a `Done`
-   solo cuando el pull request este fusionado.
+   solo cuando el pull request está fusionado.
 
-## 5. Tablero de tareas y publicacion del wiki
+## 5. Tablero de tareas
 
 El tablero del equipo es
-[Notium - Seguimiento academico](https://github.com/users/Mateoloperaortiz/projects/9), vinculado al
-repositorio y con un issue por modulo (etiquetados `modulo:*`) que indica el responsable, las tareas
-y el criterio de aceptacion.
+[Notium - Seguimiento académico](https://github.com/users/Mateoloperaortiz/projects/9), vinculado al
+repositorio, con un issue por módulo que indica el responsable, las tareas y el criterio de
+aceptación.
 
-Las dos tareas de infraestructura del arquitecto estan automatizadas para que se puedan repetir sin
-depender de la interfaz web:
+## 6. Ajustes tras la retroalimentación de la Entrega 1
 
-| Script                           | Que hace                                                                                                              |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `./scripts/bootstrap-project.sh` | Crea las etiquetas por modulo, los diez issues con su responsable y el GitHub Project, y agrega cada issue al tablero |
-| `./scripts/publish-wiki.sh`      | Copia las paginas de `docs/wiki` al repositorio del wiki de GitHub y las publica                                      |
+Estos son los cambios que hicimos para atender cada observación de la Entrega 1, Parte 1. Todos
+están en el [pull request #17](https://github.com/Mateoloperaortiz/Notium/pull/17).
 
-Los dos necesitan la CLI de GitHub autenticada. El tablero requiere ademas el permiso de projects:
+| Observación                                                          | Qué cambiamos                                                                                                                                                                                                                     |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| El diagrama de arquitectura no mapea la realidad                     | Lo redibujamos a mano en draw.io con las carpetas y archivos reales. El diagrama nuevo ya no muestra `AnalyticsService`, `PlatformReportService` ni `seedData`.                                                                   |
+| La guía de estilo debe explicar cada herramienta                     | La [guía de estilo](Guia-de-estilo-de-programacion) describe qué hace, cómo se ejecuta, dónde se configura y cuándo se usa cada herramienta.                                                                                      |
+| El documento de reglas está en una versión vieja                     | Actualizamos las [reglas de programación](Reglas-de-programacion) y `AGENTS.md` con la estructura actual.                                                                                                                         |
+| Seeders más simples, uno por archivo y sin jugar a ser ORM           | Un seeder plano por entidad en `src/seeders/`, con relaciones escritas como IDs literales. Eliminamos `src/data/seedData.ts` y la dependencia `flatted`.                                                                          |
+| La colección del store es `subjects`                                 | Todos los stores guardan su colección en plural: `users`, `semesters`, `subjects` y `grades`.                                                                                                                                     |
+| Las interfaces solo deben tener IDs                                  | Las interfaces son planas y se relacionan solo por `userId`, `semesterId` y `subjectId`.                                                                                                                                          |
+| Servicios sin `await` y con nombres como `bySubjectId`               | Los servicios son síncronos y usan nombres como `getGradesBySubjectId(subjectId)`.                                                                                                                                                |
+| Falta `loggedUser`                                                   | `AuthStore` guarda el ID del usuario en sesión y `AuthService.getLoggedUser()` devuelve el usuario completo.                                                                                                                      |
+| Quitar la verificación de acceso de los servicios                    | Los servicios reciben lo que necesitan por parámetro, por ejemplo `getSemestersByUserId(userId)`. La sesión y el rol se controlan en los guards del router.                                                                       |
+| Código suelto y `AnalyticsService` por revisar                       | Cada archivo contiene una sola clase. Los cálculos que no acceden a datos pasaron a `AnalyticsUtil` y `PlatformReportUtil`.                                                                                                       |
+| Utils sin constructor y `htmlEscapes` dentro de la función           | Las utilidades no tienen constructor y el mapa de escapes está dentro de `TableRenderUtil.escapeHtml()`.                                                                                                                          |
+| Rutas sin importaciones dinámicas ni `async`                         | `router/index.ts` importa las vistas de forma estática y los guards de `accessControl.ts` son síncronos.                                                                                                                          |
+| Espacio entre comentarios, sin `onMounted` ni promesas               | Las vistas usan el mismo vocabulario de comentarios de sección, con una línea en blanco antes de cada uno, y cargan los datos al declarar su estado.                                                                              |
+| El UUID dañó la creación de datos en el despliegue                   | Reemplazamos `crypto.randomUUID()`, que no existe cuando el sitio se sirve por HTTP, por `IdUtil.getNextId()` (máximo existente más uno). Además, borrar un registro borra sus hijos, para que un ID reutilizado no herede datos. |
+| No hay botón de cerrar sesión                                        | La cabecera muestra el botón **Cerrar sesión** siempre que hay un usuario en sesión.                                                                                                                                              |
+| Comentarios consistentes, una clase por archivo, sin sobreingeniería | Unificamos los comentarios de sección, dejamos una sola clase por archivo y retiramos `flatted`, el grafo de `seedData` y las promesas que no hacían falta.                                                                       |
 
-```bash
-gh auth refresh -s project
-```
-
-El wiki de GitHub solo existe como repositorio despues de guardar la primera pagina desde la web
-(<https://github.com/Mateoloperaortiz/Notium/wiki> > _Create the first page_). Hecho eso, el
-contenido siempre se edita en `docs/wiki` y se publica con el script, de modo que el wiki queda
-versionado junto con el codigo.
+Antes de integrar el cambio verificamos que `npm test` y `npm run check` pasen, y probamos sobre el
+build de producción servido por HTTP, como en la máquina virtual, el inicio y el cierre de sesión y
+la creación, edición y eliminación de datos.
 
 ## Cumplimiento de las instrucciones globales
 
-| Requisito                                         | Como se cumple                                                                           |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Proyecto web con Vue 3 y datos en LocalStorage    | `src/services/storage.service.ts` y `src/repositories/base.repository.ts`                |
-| Datos ficticios en la primera carga               | `src/services/seed.service.ts`, invocado en `src/main.ts`                                |
-| Entre 7 y 14 paginas                              | 12 paginas registradas en `src/router/routes.ts`                                         |
-| Pagina Home y pagina Login                        | `HomeView.vue` y `LoginView.vue`                                                         |
-| Minimo dos paginas solo para administradores      | `/admin/users` y `/admin/reports`, protegidas por `meta.roles`                           |
-| Minimo dos paginas con selector, tabla y Chart.js | `/semesters`, `/subjects`, `/analytics` y `/admin/reports`                               |
-| Minimo dos componentes reutilizables              | `BaseDataTable.vue`, `ChartCard.vue`, `FilterBar.vue`, `BaseSelect.vue`, `BaseModal.vue` |
-| Dos librerias visuales, una de ellas Chart.js     | Chart.js y DataTables                                                                    |
-| Minimo dos CRUD                                   | CRUD de Semester, Subject, Grade y User (cuatro en total)                                |
-| Todas las clases del diagrama implementadas       | `User`, `Semester`, `Subject` y `Grade` en `src/models`                                  |
-| Archivo README.md en la raiz                      | `README.md`                                                                              |
+| Requisito                                          | Cómo se cumple                                                                                                     |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Proyecto web con Vue 3 y datos en `localStorage`   | Stores de Pinia persistidos por `src/PiniaConfig.ts` en la clave `piniaStateV2`                                    |
+| Datos ficticios en la primera carga                | Seeders de `src/seeders/`, cargados por `PiniaConfig.init()` cuando no hay estado guardado                         |
+| Entre 7 y 14 páginas                               | 13 páginas registradas en `src/router/index.ts`                                                                    |
+| Página Home y página Login                         | `HomeView.vue` y `LoginView.vue`                                                                                   |
+| Mínimo dos páginas solo para administradores       | `/admin/users` y `/admin/reports`, protegidas con `meta.roles: [Role.Admin]`                                       |
+| Mínimo dos páginas con selectores, tabla y gráfica | `/analytics` y `/admin/reports`: dos selectores, una tabla de DataTables y dos gráficas de Chart.js en cada una    |
+| Mínimo dos componentes reutilizables               | `ChartPanel.vue` (analíticas y reportes) y `SubjectCard.vue` (detalle de semestre y listado de materias)           |
+| Dos librerías visuales, una de ellas Chart.js      | Chart.js mediante `vue-chartjs` y DataTables mediante `datatables.net-vue3`, registradas una sola vez en `main.ts` |
+| Mínimo dos CRUD                                    | CRUD de semestres, materias, notas y usuarios (cuatro en total)                                                    |
+| Todas las clases del diagrama implementadas        | `UserInterface`, `SemesterInterface`, `SubjectInterface` y `GradeInterface` en `src/interfaces/`                   |
+| Archivo `README.md` en la raíz                     | `README.md`                                                                                                        |
+| Wiki con pantallazos                               | Página [Pantallazos](Pantallazos)                                                                                  |
