@@ -190,8 +190,25 @@ function loadSemesters(): void {
 
 ## 8. Comentarios
 
-Fuera de los comentarios de sección de los `.vue`, se comenta **el porqué** y no el qué. Un
-comentario que repite lo que ya dice el código se elimina en la revisión.
+Los `.vue` solo llevan los comentarios de sección de la sección anterior. En los `.ts` de `src/`
+acordamos como equipo documentar cada clase, interfaz, `type`, `enum`, store, seeder y método con
+un comentario TSDoc de una sola línea, en inglés, que diga para qué sirve o por qué existe sin
+repetir el nombre. El editor muestra ese comentario al pasar el cursor sobre la pieza, lo que
+facilita leer y explicar el código.
+
+En las interfaces solo se comentan las propiedades cuya unidad, rango o formato no es obvio, y
+dentro de los métodos no se comenta línea por línea. Un comentario `//` solo se usa para explicar
+un porqué que el código no muestra, como el registro único de Chart.js y DataTables en `main.ts`.
+
+Ejemplo tomado de `src/services/SemesterService.ts` y `src/interfaces/GradeInterface.ts`:
+
+```ts
+/** Deletes the semester and, in cascade, its subjects and grades. */
+public static deleteSemester(id: number): boolean {
+
+/** Weight of this grade in the subject, an integer from 1 to 100. */
+percentage: number;
+```
 
 ---
 

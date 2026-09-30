@@ -24,6 +24,9 @@ verificar de forma automática las revisa ESLint, como se explica en la
    `export default` solo se usa en `router/index.ts`, `PiniaConfig.ts`, los componentes `.vue` y
    los archivos de configuración de las herramientas, como `vite.config.ts`.
 5. No se crean contenedores genéricos como `Helpers`, `Misc` u `OtherService`.
+6. Cada clase, interfaz, DTO, store, seeder y método de los `.ts` lleva un comentario TSDoc de una
+   línea en inglés que dice para qué sirve. El detalle está en la
+   [guía de estilo](Guia-de-estilo-de-programacion#8-comentarios).
 
 ## 2. Tipos
 
@@ -94,6 +97,7 @@ verificar de forma automática las revisa ESLint, como se explica en la
    eso los cálculos de analíticas y reportes están en `AnalyticsUtil` y `PlatformReportUtil`.
 
 ```ts
+/** Returns the grades of one subject. */
 public static getGradesBySubjectId(subjectId: number): GradeInterface[] {
   return GradeService.getGrades().filter(
     (grade: GradeInterface): boolean => grade.subjectId === subjectId,
