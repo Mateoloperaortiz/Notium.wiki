@@ -1,4 +1,7 @@
 # 1. Diagrama de clases
+
+<img width="1384" height="544" alt="image" src="https://github.com/user-attachments/assets/6b380edd-5b03-4405-8240-e1a4a8d7ce3d" />
+
 # 2. Diagrama de arquitectura
 ### 2.1 Arquitectura general (cliente <-> servidor)
 
