@@ -4,10 +4,6 @@
   automáticas que se ejecutan en el computador de cada integrante y en el pipeline de GitHub Actions.
   Si `npm run check` pasa, el código del backend cumple la guía de estilo.
   
-  Siguiendo la retroalimentación de la Entrega 1, para cada herramienta explicamos **qué** hace,
-  **cómo** se ejecuta, **dónde** se configura y **cuándo** la usamos. Los comandos se ejecutan dentro
-  de `backend/`.
-  
   ## Resumen
   
 | Herramienta | Qué hace | Cómo se ejecuta | Dónde se configura | Cuándo se usa |  
