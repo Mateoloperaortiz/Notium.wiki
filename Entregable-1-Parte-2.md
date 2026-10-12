@@ -10,5 +10,6 @@
 
 ### 2.3 Arquitectura backend
 
-<img width="1652" height="843" alt="3-arquitectura-backend-Back-end_ flujo de una petición (archivos) drawio" src="https://github.com/user-attachments/assets/6281e1ac-96aa-473a-befc-11a83f15faf5" />
+
+<img width="1652" height="843" alt="3-arquitectura-backend-Back-end_ flujo de una petición (archivos) drawio(1)" src="https://github.com/user-attachments/assets/5b9cef85-7f74-4324-b606-f6df1d220b6a" />
 
