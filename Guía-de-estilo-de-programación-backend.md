@@ -12,9 +12,6 @@
   
   | Herramienta     | Qué hace                                                       | Cómo se ejecuta
   | Dónde se configura                       | Cuándo se usa                           |
-  | --------------- | -------------------------------------------------------------- |
-  --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-  --------------------------------------- |
   | Prettier        | Formatea el código; no corrige lógica                          | `npm run format` · `npm run format:check`
   | `.prettierrc`                            | Antes de cada commit y en CI            |
   | Oxlint          | Detecta errores y malas prácticas sin ejecutar el código; falla ante cualquier aviso | `npm run lint`
