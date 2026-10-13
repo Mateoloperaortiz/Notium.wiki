@@ -18,6 +18,7 @@ Siguiendo la retroalimentación de la Entrega 1, para cada herramienta explicamo
 | `npm run check` | Ejecuta ESLint, Prettier y el build en un solo paso      | `npm run check`                            | `package.json`                                             | Antes de cada push y en CI           |
 | GitHub Actions  | Corre las pruebas y `npm run check` en el servidor       | Automático en push y pull request a `main` | `.github/workflows/cicd.yml`                               | En cada push y pull request          |
 
+<!--
 ## 1. EditorConfig
 
 - **Qué hace.** Le indica al editor cómo guardar los archivos, para que todos los integrantes
@@ -213,3 +214,4 @@ percentage: number;
 ---
 
 [Volver a la página principal](Home)
+-->
